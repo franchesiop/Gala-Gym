@@ -56,7 +56,7 @@ function consultar(){
             }
         ],
         language: {
-            url: "https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json"
+            url: "DataTables/es-ES.json"
         }
     });
 }
@@ -79,17 +79,17 @@ $(document).ready(function(){
             $("#label_dato_2").text("CÉDULA");
             $("#label_dato_3").text("TELÉFONO");
           
-            $("#input_dato_1").attr("placeholder", "Ej: Banesco, Mercantil...");
-            $("#input_dato_2").attr("placeholder", "Ej: 27000000");
-            $("#input_dato_3").attr("placeholder", "Ej: 0414-1234567");
+            $("#input_dato_1").attr("placeholder", "");
+            $("#input_dato_2").attr("placeholder", "");
+            $("#input_dato_3").attr("placeholder", "");
             
         } else if (metodo === "Zelle") {
             $("#contenedor_dato_1").hide(); // oculta el campo banco porque zelle no lo necesita
             $("#label_dato_2").text("CORREO ELECTRÓNICO");
             $("#label_dato_3").text("NOMBRE DEL TITULAR");
             
-            $("#input_dato_2").attr("placeholder", "ejemplo@correo.com");
-            $("#input_dato_3").attr("placeholder", "Ej: Juan Perez");
+            $("#input_dato_2").attr("placeholder", "");
+            $("#input_dato_3").attr("placeholder", "");
         }
     });
 

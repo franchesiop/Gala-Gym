@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 14-11-2026 a las 03:10:16
+-- Tiempo de generación: 18-11-2026 a las 13:04:41
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -47,12 +47,12 @@ CREATE TABLE `cliente` (
 --
 
 INSERT INTO `cliente` (`id_cliente`, `cedula`, `nombre`, `apellido`, `telefono`, `correo`, `contrasena`, `id_membresia`, `estado`, `id_rol`, `racha_actual`, `fecha_ultimo_entrenamiento`) VALUES
-(38, '32600068', 'Jesus', 'Cordero', '04142345656', 'jesus@gmail.com', '$2y$10$EN66ZCZ4Asy.FPY6RfR5quf13yCWH2Plqq5LhIXJh2u81qwNn6NBS', 1, 0, 2, 2, '2026-11-11'),
-(39, '33560098', 'Luis', 'Alvarado', '04127389712', 'luisalvarad@gmail.com', '$2y$10$/GDmk7Pbg6fxkgmnfhtFoOEcKnuMwRjv24FOXhDiakQ6rzOpnRkCG', 1, 1, 2, 0, NULL),
+(38, '32600068', 'Jesus', 'Cordero', '04142345656', 'jesus@gmail.com', '$2y$10$EN66ZCZ4Asy.FPY6RfR5quf13yCWH2Plqq5LhIXJh2u81qwNn6NBS', 1, 0, 2, 0, '2026-11-11'),
+(39, '33560098', 'Luis', 'Alvarade', '04127389712', 'luisalvarad@gmail.com', '$2y$10$/GDmk7Pbg6fxkgmnfhtFoOEcKnuMwRjv24FOXhDiakQ6rzOpnRkCG', 1, 1, 2, 0, NULL),
 (40, '30088283', 'Jose j j j j j j j j j j j j', 'Escalona', '04120587814', 'joseaee@gmail.xom', '$2y$10$V.E15eU.Ksv3vAUAwX1c5.j5Cp0ooXGDf2BB7sHu/nVkgkmmbIgMC', 1, 0, 2, 0, NULL),
 (41, '23123213213', 'jdksjkdjksjklajda jdsjfdsl', 'klsamjkdjsla', '22132131231', 'q@gmail.com', '$2y$10$CWk9oKsqxUY93CRdncuf1ejNmlsTxQoH9Gic58zyF542/pN33uHb2', 3, 0, 2, 0, NULL),
-(42, '32600985', 'Nica', 'Nor', '041249387362', 'nicanor@gmail.com', '$2y$10$KySQsDi1AV4lab6p6vnOoOh9ZJa6xpdvfdw9Ptgw38LvrLdWwQjUi', 1, 1, 2, 1, '2026-11-12'),
-(44, '31560097', 'Abelardo', 'Delaspriella', '04129383749', 'jesusillo@gmail.com', '$2y$10$AJwlnvHHIDdkwenQxFJJ9Oa.AVyNlN/Ta4Ng760lPr910dxN6rvMG', 1, 1, 2, 0, NULL);
+(42, '32600985', 'Nica', 'Nor', '041249387362', 'nicanor@gmail.com', '$2y$10$KySQsDi1AV4lab6p6vnOoOh9ZJa6xpdvfdw9Ptgw38LvrLdWwQjUi', 1, 1, 2, 2, '2026-11-13'),
+(44, '31560097', 'Abelardo', 'Delaspriella', '04129383749', 'jesusillo@gmail.com', '$2y$10$WLuivm2L2q2oQLBxBBsu6uNP.FncEJXIsELp7dRMI2sQaa09pZ4ua', 1, 1, 2, 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -73,11 +73,12 @@ CREATE TABLE `detalleRutina` (
 --
 
 INSERT INTO `detalleRutina` (`id_detalle`, `id_rutina`, `id_ejercicio`, `series`, `repeticiones`) VALUES
-(16, 20, 1, 4, '10'),
-(17, 20, 6, 4, '12'),
-(18, 20, 1, 5, '5'),
 (19, 22, 6, 4, '12'),
-(20, 22, 3, 5, '34');
+(20, 22, 3, 5, '34'),
+(21, 20, 1, 4, '10'),
+(22, 20, 6, 4, '12'),
+(23, 20, 1, 5, '5'),
+(24, 23, 1, 5, '12');
 
 -- --------------------------------------------------------
 
@@ -254,8 +255,9 @@ CREATE TABLE `rutina` (
 --
 
 INSERT INTO `rutina` (`id_rutina`, `nombre`, `id_empleado`, `id_cliente`) VALUES
-(20, 'Pechoo', 8, 38),
-(22, 'Hombro', 8, 42);
+(20, 'Pecho', 8, 38),
+(22, 'Hombro', 8, 42),
+(23, 'Pecho', NULL, 42);
 
 --
 -- Índices para tablas volcadas
@@ -343,7 +345,7 @@ ALTER TABLE `cliente`
 -- AUTO_INCREMENT de la tabla `detalleRutina`
 --
 ALTER TABLE `detalleRutina`
-  MODIFY `id_detalle` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id_detalle` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT de la tabla `ejercicio`
@@ -361,7 +363,7 @@ ALTER TABLE `empleado`
 -- AUTO_INCREMENT de la tabla `membresia`
 --
 ALTER TABLE `membresia`
-  MODIFY `id_membresia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id_membresia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT de la tabla `metodos_pago`
@@ -385,7 +387,7 @@ ALTER TABLE `rol`
 -- AUTO_INCREMENT de la tabla `rutina`
 --
 ALTER TABLE `rutina`
-  MODIFY `id_rutina` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `id_rutina` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- Restricciones para tablas volcadas

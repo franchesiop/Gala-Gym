@@ -46,33 +46,33 @@ require_once("comunes/encabezado.php");
 <div class="modal fade" id="modalMembresia" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
    <div class="modal-dialog modal-dialog-centered">
      <div class="modal-content rounded-0 border-0 shadow">
-       <div class="modal-header bg-dark text-white rounded-0">
+       <div class="modal-header bg-dark text-white rounded-0 py-2 px-3">
          <h5 class="modal-title fw-bold small text-uppercase">Gestión de Membresía</h5>
          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
        </div>
-       <div class="modal-body p-4">
+       <div class="modal-body px-4 py-3">
             <form id="formMembresia">
                 <input type="hidden" id="idMembresia"> 
                 
-                <div class="mb-3">
-                    <label class="form-label small fw-bold">TIPO DE PLAN</label>
-                    <input type="text" class="form-control rounded-0" id="nombrePlan" required>
+                <div class="mb-2">
+                    <label class="form-label small fw-bold mb-1">TIPO DE PLAN</label>
+                    <input type="text" class="form-control form-control-sm rounded-0" id="nombrePlan" required>
                     <!-- SPAN PARA EL ERROR DEL NOMBRE -->
                     <span id="snombrePlan" class="text-danger small"></span>
                 </div>
                 
-                <div class="mb-3">
-                    <label class="form-label small fw-bold">COSTO ($)</label>
-                    <input type="text" class="form-control rounded-0" id="costoPlan" required>
+                <div class="mb-0">
+                    <label class="form-label small fw-bold mb-1">COSTO ($)</label>
+                    <input type="text" class="form-control form-control-sm rounded-0" id="costoPlan" required>
                     <!-- SPAN PARA EL ERROR DEL COSTO -->
                     <span id="scostoPlan" class="text-danger small"></span>
                 </div>
             </form>
        </div>
-       <div class="modal-footer d-flex justify-content-between">
+       <div class="modal-footer d-flex justify-content-between py-2 px-4">
           <div class="ms-auto">
-            <button type="button" data-bs-dismiss="modal" class="btn btn-outline-secondary rounded-0 small fw-bold me-2">CANCELAR</button>
-            <button type="button" class="btn btn-dark rounded-0 small fw-bold px-4" id="btnGuardar">MODIFICAR</button>
+            <button type="button" data-bs-dismiss="modal" class="btn btn-outline-secondary btn-sm rounded-0 small fw-bold me-2">CANCELAR</button>
+            <button type="button" class="btn btn-dark btn-sm rounded-0 small fw-bold px-4" id="btnGuardar">MODIFICAR</button>
           </div>
        </div>
     </div>

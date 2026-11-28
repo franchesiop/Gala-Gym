@@ -15,6 +15,15 @@ if(is_file("vista/".$pagina.".php")){
     if(!empty($_POST)){
         $accion = isset($_POST['accion']) ? $_POST['accion'] : (isset($_POST['accionRutina']) ? $_POST['accionRutina'] : '');
 
+        if (!isset($_SESSION['id_usuario']) || empty($_SESSION['id_usuario'])) {
+            echo json_encode([
+                'resultado' => 'error',
+                'estado' => 'error',
+                'mensaje' => 'Tu sesión ha expirado. Inicia sesión nuevamente.'
+            ]);
+            exit();
+        }
+
         switch($accion){
 
             case 'consultar':
@@ -63,6 +72,7 @@ if(is_file("vista/".$pagina.".php")){
                 
             case 'marcar_hecha':
                 $o->set_id_rutina($_POST['id_rutina']);
+                $o->set_id_cliente($_SESSION['id_usuario']);
                 echo json_encode($o->calcularRacha());
                 break;
         }

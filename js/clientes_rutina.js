@@ -1,14 +1,21 @@
 var catalogoEjercicios = []; 
 var filaEjercicioGlobal = null;
 
+function obtenerRutaImagen(imagen) {
+    if (!imagen || imagen === "" || imagen === "null") {
+        return "img/default.jpg";
+    }
+    return imagen.indexOf("img/") === 0 ? imagen : "img/ejercicios/" + imagen;
+}
+
 $(document).ready(function(){
 
     consultar();
     cargarCatalogoEjercicios();
 
     $("#nombre_rutina").on("keypress", function(e){
-    validarkeypress(/^[A-Za-z0-9\b\s\u00f1\u00d1\u00E0-\u00FC\-]*$/, e);
-});
+        validarkeypress(/^[A-Za-z0-9\b\s\u00f1\u00d1\u00E0-\u00FC\-]*$/, e);
+    });
 
     $("#contenedorEjercicios").on("keypress", ".form-serie-validar", function(e){
         validarkeypress(/^[0-9]$/, e);
@@ -20,9 +27,9 @@ $(document).ready(function(){
 
     $("#btnNuevaRutina").on("click", function(){
         limpiarFormulario();
-        $("#tituloModalRutina").text("REGISTRAR");
+        $("#tituloModalRutina").text("REGISTRAR RUTINA");
         $("#accionRutina").val("incluir");
-        $("#btnGuardarRutina").text("GUARDAR");
+        $("#btnGuardarRutina").text("INCLUIR");
         
         agregarFilaEjercicio(); 
         $("#modalRutina").modal("show");
@@ -44,29 +51,28 @@ $(document).ready(function(){
         }
     });
 
-    
-    
     // ==========================================
     // LÓGICA DEL MODAL DE EJERCICIOS
     // ==========================================
     $("#contenedorEjercicios").on("click", ".btnBuscarEjercicio", function(){
         filaEjercicioGlobal = $(this).closest('.fila-ejercicio').attr('id');
+        $("#filtrarEjerciciosModal").val("");
         
         var html = "";
         if (catalogoEjercicios.length > 0) {
             $.each(catalogoEjercicios, function(index, ejercicio) {
-                 var rutaImg = (ejercicio.imagen && ejercicio.imagen !== "") ? "img/ejercicios/" + ejercicio.imagen : "img/default.jpg";
+                 var rutaImg = obtenerRutaImagen(ejercicio.imagen);
                  
                  html += `<tr style="cursor:pointer" onclick="colocaejercicio(this);">
                              <td style="display:none">${ejercicio.id_ejercicio}</td>
                              <td class="text-center">
-                                <img src="${rutaImg}" alt="img" class="rounded object-fit-cover shadow-sm" style="width: 50px; height: 50px;">
+                                <img src="${rutaImg}" alt="img" class="rounded-0 object-fit-cover border" style="width: 45px; height: 45px;">
                              </td>
                              <td class="text-start fw-bold">${ejercicio.nombre}</td>
                          </tr>`;
             });
         } else {
-            html = `<tr><td colspan="2" class="text-center text-muted py-3">No hay ejercicios registrados</td></tr>`;
+            html = `<tr><td colspan="3" class="text-center text-muted py-3">No hay ejercicios registrados</td></tr>`;
         }
         $("#listaEjerciciosModal").html(html);
         $("#modal_ejercicios").modal("show");
@@ -78,7 +84,6 @@ $(document).ready(function(){
             $(this).toggle($(this).text().toLowerCase().indexOf(valor) > -1);
         });
     });
-
 
     // ==========================================
     // LÓGICA DE ENTRENAMIENTO
@@ -231,17 +236,17 @@ function enviaAjax(datos){
                     }
                 } 
                 else if(lee.resultado == 'incluir' || lee.resultado == 'modificar'){
-                    mostrarMensaje(lee.mensaje);
+                    mostrarMensaje(lee.mensaje, "success");
                     $("#modalRutina").modal("hide");
                     consultar();
                 }
                 else if(lee.resultado == 'eliminar'){
-                    mostrarMensaje(lee.mensaje);
+                    mostrarMensaje(lee.mensaje, "success");
                     $("#modalEliminarRutina").modal("hide");
                     consultar();
                 } 
                 else if(lee.resultado == "error"){
-                    mostrarMensaje(lee.mensaje);
+                    mostrarMensaje(lee.mensaje, "error");
                 }
             } catch(e){
                 alert("Error en JSON: " + e.name);
@@ -249,9 +254,9 @@ function enviaAjax(datos){
         },
         error: function(request, status, err){
             if(status == "timeout"){
-                mostrarMensaje("Servidor Ocupado, Intente de Nuevo");
+                mostrarMensaje("Servidor Ocupado, Intente de Nuevo", "error");
             } else {
-                mostrarMensaje("ERROR: <br/>" + request + status + err);
+                mostrarMensaje("ERROR: <br/>" + request + status + err, "error");
             }
         }
     });
@@ -295,10 +300,10 @@ function actualizarWidgetRacha(rachaTotal, diasDiferencia) {
         var htmlDia = `
         <div class="d-flex flex-column align-items-center">
             <div class="rounded-circle d-flex justify-content-center align-items-center mb-1 ${colorCirculo} transition-all" 
-                 style="width: 40px; height: 40px; font-size: 1.1rem; transition: all 0.3s ease;">
+                 style="width: 36px; height: 36px; font-size: 1rem; transition: all 0.3s ease;">
                 ${diaEntrenado ? '<i class="bi bi-check-lg"></i>' : '<i class="bi bi-dash"></i>'}
             </div>
-            <span class="small text-uppercase ${resalteHoy}" style="font-size: 0.75rem;">${etiquetaHover}</span>
+            <span class="small text-uppercase ${resalteHoy}" style="font-size: 0.72rem;">${etiquetaHover}</span>
         </div>`;
         
         contenedorCalendario.append(htmlDia);
@@ -323,7 +328,6 @@ function colocaejercicio(tr) {
 function agregarFilaEjercicio(id_ejercicio = "", nombre_ejercicio = "", series = "", reps = "") {
     var idFilaUnico = 'fila_ej_' + new Date().getTime() + Math.floor(Math.random() * 1000); 
 
-    // Buscar el nombre del ejercicio si no viene de parámetro pero sí tenemos el ID
     if(id_ejercicio !== "" && nombre_ejercicio === "") {
         $.each(catalogoEjercicios, function(index, ej){
             if(ej.id_ejercicio == id_ejercicio) {
@@ -334,24 +338,24 @@ function agregarFilaEjercicio(id_ejercicio = "", nombre_ejercicio = "", series =
 
     var htmlFila = '' +
     '<div class="row g-2 align-items-center mb-2 fila-ejercicio" id="' + idFilaUnico + '">' +
-        '<div class="col-md-5">' +
-            '<div class="input-group shadow-sm">' +
+        '<div class="col-12 col-md-5">' +
+            '<div class="input-group input-group-sm">' +
                 '<input type="hidden" class="input-id-ejercicio form-ejercicio-validar" name="id_ejercicio[]" value="' + id_ejercicio + '">' +
-                '<input type="text" class="form-control bg-light border-0 rounded-start-3 py-2 px-3 input-info-ejercicio" placeholder="Seleccione..." value="' + nombre_ejercicio + '" readonly required>' +
-                '<button class="btn btn-dark rounded-end-3 px-3 btnBuscarEjercicio" type="button">' +
+                '<input type="text" class="form-control rounded-0 border-end-0 bg-white input-info-ejercicio" placeholder="Seleccione..." value="' + nombre_ejercicio + '" readonly required>' +
+                '<button class="btn btn-dark rounded-0 px-3 btnBuscarEjercicio" type="button">' +
                     '<i class="bi bi-search"></i>' +
                 '</button>' +
             '</div>' +
         '</div>' +
-        '<div class="col-md-3">' +
-            '<input type="text" class="form-control bg-light border-0 rounded-3 py-2 px-3 shadow-sm text-center form-serie-validar" name="series[]" placeholder="Ej: 4" value="' + series + '" required>' +
+        '<div class="col-5 col-md-3">' +
+            '<input type="text" class="form-control form-control-sm rounded-0 text-center form-serie-validar" name="series[]" placeholder="Series (Ej: 4)" value="' + series + '" required>' +
         '</div>' +
-        '<div class="col-md-3">' +
-            '<input type="text" class="form-control bg-light border-0 rounded-3 py-2 px-3 shadow-sm text-center form-rep-validar" name="reps[]" placeholder="Ej: 10-12" value="' + reps + '" required>' +
+        '<div class="col-5 col-md-3">' +
+            '<input type="text" class="form-control form-control-sm rounded-0 text-center form-rep-validar" name="reps[]" placeholder="Reps (Ej: 10-12)" value="' + reps + '" required>' +
         '</div>' +
-        '<div class="col-md-1 text-center">' +
-            '<button type="button" class="btn btn-light text-danger border-0 rounded-circle shadow-sm btn-eliminar-fila p-2" title="Eliminar fila">' +
-                '<i class="bi bi-x-lg fw-bold"></i>' +
+        '<div class="col-2 col-md-1 text-center">' +
+            '<button type="button" class="btn btn-danger btn-sm rounded-0 btn-eliminar-fila" title="Eliminar fila">' +
+                '<i class="bi bi-x-lg"></i>' +
             '</button>' +
         '</div>' +
     '</div>';
@@ -377,13 +381,13 @@ function validarEnvioRutina() {
     var regexNombre = /^[A-Za-z0-9\b\s\u00f1\u00d1\u00E0-\u00FC\-]{3,100}$/;
     
     if (!regexNombre.test(nombre)) {
-        mostrarMensaje("El nombre de la rutina es inválido (letras/números, entre 3 y 100 caracteres).");
+        mostrarMensaje("El nombre de la rutina es inválido (letras/números, entre 3 y 100 caracteres).", "warning");
         return false;
     }
 
     var filas = $(".fila-ejercicio").length;
     if (filas === 0) {
-        mostrarMensaje("Debes agregar al menos un ejercicio a la rutina.");
+        mostrarMensaje("Debes agregar al menos un ejercicio a la rutina.", "warning");
         return false;
     }
 
@@ -402,7 +406,7 @@ function validarEnvioRutina() {
     });
 
     if (!camposValidos) {
-        mostrarMensaje("Revisa los ejercicios. Asegúrate de haber seleccionado un ejercicio y colocado series/reps válidas.");
+        mostrarMensaje("Revisa los ejercicios. Asegúrate de haber seleccionado un ejercicio y colocado series/reps válidas.", "warning");
         return false;
     }
 
@@ -432,7 +436,6 @@ function editarRutina(id_rutina) {
             $("#nombre_rutina").val(data.nombre);
             
             $.each(data.ejercicios, function(index, ej){
-                // Le pasamos el nombre_ejercicio para que se pinte en el input readonly de inmediato
                 agregarFilaEjercicio(ej.id_ejercicio, ej.nombre_ejercicio, ej.series, ej.reps);
             });
             
@@ -479,24 +482,39 @@ function abrirEntrenamiento(id_rutina, nombre_rutina) {
                 $("#contadorPlaylist").text(data.ejercicios.length + " ejercicios");
                 
                 $.each(data.ejercicios, function(index, ej){
-                    var itemPlaylist = '' +
-                    '<div class="card border rounded-4 mb-2 playlist-item bg-light border-transparent opacity-75" style="cursor:pointer;" ' +
-                         'data-nombre="' + ej.nombre_ejercicio + '" ' +
-                         'data-descripcion="' + ej.descripcion + '" ' +
-                         'data-imagen="' + ej.imagen + '" ' +
-                         'data-series="' + ej.series + '" ' +
-                         'data-reps="' + ej.reps + '">' +
-                        '<div class="card-body p-3 d-flex align-items-center gap-3">' +
-                            '<div class="rounded bg-dark text-white d-flex justify-content-center align-items-center fw-bold shadow-sm" style="width: 45px; height: 45px; flex-shrink: 0;">' +
-                                (index + 1) +
-                            '</div>' +
-                            '<div>' +
-                                '<h6 class="fw-bold mb-1 text-uppercase small text-dark">' + ej.nombre_ejercicio + '</h6>' +
-                                '<span class="text-muted small">' + ej.series + ' Series x ' + ej.reps + ' Reps</span>' +
-                            '</div>' +
-                        '</div>' +
-                    '</div>';
-                    
+                    var itemPlaylist = $('<div>', {
+                        'class': 'card border rounded-4 mb-2 playlist-item bg-light border-transparent opacity-75',
+                        'style': 'cursor:pointer;'
+                    }).data({
+                        nombre: ej.nombre_ejercicio,
+                        descripcion: ej.descripcion,
+                        imagen: ej.imagen,
+                        series: ej.series,
+                        reps: ej.reps
+                    });
+
+                    var cardBody = $('<div>', {
+                        'class': 'card-body p-3 d-flex align-items-center gap-3'
+                    });
+
+                    var badgeNum = $('<div>', {
+                        'class': 'rounded bg-dark text-white d-flex justify-content-center align-items-center fw-bold shadow-sm',
+                        'style': 'width: 45px; height: 45px; flex-shrink: 0;',
+                        'text': (index + 1)
+                    });
+
+                    var infoDiv = $('<div>');
+                    infoDiv.append($('<h6>', {
+                        'class': 'fw-bold mb-1 text-uppercase small text-dark',
+                        'text': ej.nombre_ejercicio
+                    }));
+                    infoDiv.append($('<span>', {
+                        'class': 'text-muted small',
+                        'text': ej.series + ' Series x ' + ej.reps + ' Reps'
+                    }));
+
+                    cardBody.append(badgeNum, infoDiv);
+                    itemPlaylist.append(cardBody);
                     $("#playlistEjerciciosContainer").append(itemPlaylist);
                 });
                 
@@ -514,7 +532,7 @@ function abrirEntrenamiento(id_rutina, nombre_rutina) {
 }
 
 function actualizarEscenarioEntrenamiento(nombre, descripcion, imagen, series, reps) {
-    var rutaImagen = (imagen && imagen !== "" && imagen !== "null") ? "img/ejercicios/" + imagen : "img/default.jpg";
+    var rutaImagen = obtenerRutaImagen(imagen);
     
     $("#detalleImagen").attr("src", rutaImagen);
     $("#detalleNombreEjercicio").text(nombre);

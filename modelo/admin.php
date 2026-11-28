@@ -76,6 +76,30 @@ class admin extends datos {
     }
 
     function generarPDF_Pagos(){
+        $hoy = date('Y-m-d');
+        $d_inicio = DateTime::createFromFormat('Y-m-d', (string)$this->fecha_inicio);
+        $d_fin = DateTime::createFromFormat('Y-m-d', (string)$this->fecha_fin);
+
+        if (empty($this->fecha_inicio) || empty($this->fecha_fin)) {
+            echo "<script>alert('Debe seleccionar ambas fechas.'); window.close();</script>";
+            return;
+        }
+
+        if (!$d_inicio || $d_inicio->format('Y-m-d') !== $this->fecha_inicio || !$d_fin || $d_fin->format('Y-m-d') !== $this->fecha_fin) {
+            echo "<script>alert('El formato de fecha no es válido.'); window.close();</script>";
+            return;
+        }
+
+        if ($this->fecha_inicio > $this->fecha_fin) {
+            echo "<script>alert('La fecha inicial no puede ser mayor que la fecha final.'); window.close();</script>";
+            return;
+        }
+
+        if ($this->fecha_inicio > $hoy || $this->fecha_fin > $hoy) {
+            echo "<script>alert('No puede generar reportes con fechas futuras.'); window.close();</script>";
+            return;
+        }
+
         $co = $this->conecta();
         $co->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         

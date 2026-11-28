@@ -88,15 +88,36 @@ $(document).ready(function(){
 
     consultar();
 
-    // VALIDACIONES DE DATOS (Teclado)
-    $("#referencia").on("keypress", function(e){ validarkeypress(/^[0-9]*$/, e); });
-    $("#referencia").on("keyup", function(){
-        validarkeyup(/^[0-9]{4,20}$/, $(this), $("#sreferencia"), "Referencia inválida (solo números)");
+    // Cálculo automático de monto
+    $("#idMembresia").on("change", function(){
+        $("#sidMembresia").text("");
+        calcularMonto();
+    });
+    $("#cantidadPeriodos").on("keyup change", calcularMonto);
+
+    // Ajuste de referencia según método (soporte Zelle)
+    $("#idMetodo").on("change", function(){
+        $("#sidMetodo").text("");
+        $("#referencia").val("");
+        $("#sreferencia").text("");
     });
 
-    $("#monto").on("keypress", function(e){ validarkeypress(/^[0-9\.]*$/, e); });
-    $("#monto").on("keyup", function(){
-        validarkeyup(/^[0-9]+(\.[0-9]{1,2})?$/, $(this), $("#smonto"), "Monto inválido (Ej: 30.00)");
+    // VALIDACIONES DE DATOS (Teclado)
+    $("#referencia").on("keypress", function(e){
+        var banco = $("#idMetodo option:selected").text().trim().toLowerCase();
+        if (banco === 'zelle') {
+            validarkeypress(/^[a-zA-Z0-9\-]*$/, e);
+        } else {
+            validarkeypress(/^[0-9]*$/, e);
+        }
+    });
+    $("#referencia").on("keyup", function(){
+        var banco = $("#idMetodo option:selected").text().trim().toLowerCase();
+        if (banco === 'zelle') {
+            validarkeyup(/^[a-zA-Z0-9\-]{4,20}$/, $(this), $("#sreferencia"), "Referencia Zelle inválida");
+        } else {
+            validarkeyup(/^[0-9]{4,20}$/, $(this), $("#sreferencia"), "Referencia inválida (solo números)");
+        }
     });
 
     $("#cantidadPeriodos").on("keypress", function(e){ validarkeypress(/^[0-9]*$/, e); });
@@ -151,6 +172,7 @@ $(document).ready(function(){
             datos.append('idMembresia', $("#idMembresia").val());
             datos.append('cantidadPeriodos', $("#cantidadPeriodos").val());
             datos.append('idMetodo', $("#idMetodo").val());
+            datos.append('fechaPago', $("#fechaPago").val());
             datos.append('referencia', $("#referencia").val());
             datos.append('monto', $("#monto").val());
             
@@ -166,6 +188,20 @@ $(document).ready(function(){
     });
 
 });
+
+// CALCULAR MONTO AUTOMÁTICO
+function calcularMonto() {
+    var montoBase = $("#idMembresia option:selected").attr("data-monto");
+    var periodos = $("#cantidadPeriodos").val();
+
+    if (montoBase && periodos && parseInt(periodos) > 0) {
+        var total = parseFloat(montoBase) * parseInt(periodos);
+        $("#monto").val(total.toFixed(2));
+        $("#smonto").text("");
+    } else {
+        $("#monto").val("");
+    }
+}
 
 // FUNCIONES DE SELECCIÓN Y ACCIÓN 
 function colocacliente(tr) {
@@ -240,30 +276,44 @@ function ver_detalles(btn) {
 
 // VALIDACIÓN ANTES DE ENVIAR
 function validarEnvio() {
+    var fechaActual = new Date();
+    var hoy = fechaActual.getFullYear() + '-' +
+        String(fechaActual.getMonth() + 1).padStart(2, '0') + '-' +
+        String(fechaActual.getDate()).padStart(2, '0');
+    var fechaPago = $("#fechaPago").val();
+    var banco = $("#idMetodo option:selected").text().trim().toLowerCase();
+    var regexRef = (banco === 'zelle') ? /^[a-zA-Z0-9\-]{4,20}$/ : /^[0-9]{4,20}$/;
+
     if($("#idCliente").val() == "" || $("#clienteInfo").val().trim() == ""){
-        mostrarMensaje("Debe seleccionar un Cliente");
+        mostrarMensaje("Debe seleccionar un Cliente", "warning");
         return false;
     }
     else if($("#idMembresia").val() == null){
-        mostrarMensaje("Debe seleccionar una Membresía");
+        mostrarMensaje("Debe seleccionar una Membresía", "warning");
         return false;
-    }
-    else if($("#idMetodo").val() == null){
-        mostrarMensaje("Debe seleccionar un Método de Pago");
-        return false;
-    }
-    else if(validarkeyup(/^[0-9]+(\.[0-9]{1,2})?$/, $("#monto"), $("#smonto"), "Monto inválido") == 0){
-        mostrarMensaje("Monto Inválido <br/> (Solo números y dos decimales)");    
-        return false;                   
-    }
-    else if(validarkeyup(/^[0-9]{4,20}$/, $("#referencia"), $("#sreferencia"), "Referencia inválida") == 0){
-        mostrarMensaje("Referencia Inválida <br/> (Solo números)");    
-        return false;                   
     }
     else if(validarkeyup(/^[1-9][0-9]*$/, $("#cantidadPeriodos"), $("#scantidadPeriodos"), "Mínimo 1") == 0){
-        mostrarMensaje("Cantidad de períodos inválida");    
+        mostrarMensaje("Cantidad de períodos inválida", "warning");    
         return false;                   
     }
+    else if($("#idMetodo").val() == null){
+        mostrarMensaje("Debe seleccionar un Método de Pago", "warning");
+        return false;
+    }
+    else if(!fechaPago || fechaPago > hoy){
+        $("#sfechaPago").text("Fecha inválida");
+        mostrarMensaje("La fecha del pago no puede estar vacía ni ser futura", "warning");
+        return false;
+    }
+    else if(validarkeyup(regexRef, $("#referencia"), $("#sreferencia"), "Referencia inválida") == 0){
+        mostrarMensaje("Referencia Inválida", "warning");    
+        return false;                   
+    }
+    else if(validarkeyup(/^[0-9]+(\.[0-9]{1,2})?$/, $("#monto"), $("#smonto"), "Monto inválido") == 0){
+        mostrarMensaje("Monto Inválido", "warning");    
+        return false;                   
+    }
+    $("#sfechaPago").text("");
     return true;
 }
 
@@ -307,16 +357,16 @@ function enviaAjax(datos){
                     // Ya no se inyecta HTML manual; DataTables maneja el renderizado con .ajax.reload()
                 } 
                 else if(lee.resultado == 'incluir'){
-                    mostrarMensaje(lee.mensaje);
+                    mostrarMensaje(lee.mensaje, "success");
                     $("#modalPago").modal("hide");
                     consultar();
                 }
                 else if(lee.resultado == 'aprobar' || lee.resultado == 'rechazar'){
-                    mostrarMensaje(lee.mensaje);
+                    mostrarMensaje(lee.mensaje, "success");
                     consultar(); 
                 }
                 else if(lee.resultado == "error"){
-                    mostrarMensaje("Error: " + lee.mensaje);
+                    mostrarMensaje(lee.mensaje, "error");
                 }
             } catch(e){
                 alert("Error en JSON: " + e.name);
@@ -324,9 +374,9 @@ function enviaAjax(datos){
         },
         error: function(request, status, err){
             if(status == "timeout"){
-                mostrarMensaje("Servidor Ocupado, Intente de Nuevo");
+                mostrarMensaje("Servidor Ocupado, Intente de Nuevo", "error");
             } else {
-                mostrarMensaje("ERROR: <br/>" + request + status + err);
+                mostrarMensaje("ERROR: <br/>" + request + status + err, "error");
             }
         }
     });
@@ -343,7 +393,7 @@ function cargarMembresias() {
             var select = $("#idMembresia");
             select.find('option:not(:first)').remove();
             $.each(data, function(index, item) {
-                select.append('<option value="' + item.id_membresia + '">' + item.tipo + '</option>');
+                select.append('<option value="' + item.id_membresia + '" data-monto="' + item.monto + '">' + item.tipo + ' ($' + item.monto + ')</option>');
             });
         }
     });
@@ -366,11 +416,17 @@ function cargarMetodos() {
 }
 
 function limpia(){
+    var fechaActual = new Date();
+    var hoy = fechaActual.getFullYear() + '-' +
+        String(fechaActual.getMonth() + 1).padStart(2, '0') + '-' +
+        String(fechaActual.getDate()).padStart(2, '0');
+
     $("#idCliente").val("");
     $("#clienteInfo").val("");
     
     $("#idMembresia").val("");
     $("#idMetodo").val("");
+    $("#fechaPago").val(hoy);
     $("#monto").val("");
     $("#referencia").val("");
     $("#cantidadPeriodos").val("1");
@@ -378,6 +434,7 @@ function limpia(){
     $("#sCliente").text("");
     $("#sidMembresia").text("");
     $("#sidMetodo").text("");
+    $("#sfechaPago").text("");
     $("#smonto").text("");
     $("#sreferencia").text("");
     $("#scantidadPeriodos").text("");

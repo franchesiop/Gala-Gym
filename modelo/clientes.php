@@ -147,6 +147,7 @@ class clientes extends datos {
         $r['mensaje'] = $e->getMessage();
     }
     return $r;
+    
 }
 
     function existe($cedula){

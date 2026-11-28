@@ -18,9 +18,7 @@
             <p class="text-muted mb-5 fw-bold" style="letter-spacing: 0.5px; font-size: 0.85rem; opacity: 0.8;">
                 UN DEDICADO GRUPO DE ENTRENADORES DISPUESTOS A GUIARTE.
             </p>
-            <a href="?pagina=registro" class="btn btn-dark rounded-0 px-5 py-3 fw-bold shadow-sm text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">
-                EMPEZAR AHORA
-            </a>
+           
         </div>
 
         <div class="col-lg-6">

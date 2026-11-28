@@ -42,7 +42,7 @@
                     <div class="card shadow-sm border-0 rounded-0 bg-white h-100">
                         <div class="card-body">
                             <h6 class="text-uppercase mb-1 small fw-bold text-muted">Ganancias</h6>
-                            <h3 class="mb-0 fw-bold text-success">$<?php echo number_format($stats_pagos['total_ingresos'], 2); ?></h3>
+                            <h3 class="mb-0 fw-bold text-success">$<?php echo number_format($stats_pagos['total_ingresos'], 0); ?></h3>
                         </div>
                     </div>
                 </div>
@@ -50,7 +50,7 @@
                     <div class="card shadow-sm border-0 rounded-0 bg-white h-100">
                         <div class="card-body">
                             <h6 class="text-uppercase mb-1 small fw-bold text-muted">Promedio de Pagos</h6>
-                            <h3 class="mb-0 fw-bold text-success">$<?php echo number_format($stats_pagos['promedio_ingresos'], 2); ?></h3>
+                            <h3 class="mb-0 fw-bold text-success">$<?php echo number_format($stats_pagos['promedio_ingresos'], 0); ?></h3>
                         </div>
                     </div>
                 </div>
@@ -102,11 +102,11 @@
                     <div class="row g-3 align-items-end">
                         <div class="col-md-3">
                             <label for="fecha_inicio" class="form-label small fw-bold">Desde</label>
-                            <input type="date" class="form-control rounded-0 form-control-sm" id="fecha_inicio" name="fecha_inicio" required>
+                            <input type="date" class="form-control rounded-0 form-control-sm" id="fecha_inicio" name="fecha_inicio" max="<?php echo date('Y-m-d'); ?>" required>
                         </div>
                         <div class="col-md-3">
                             <label for="fecha_fin" class="form-label small fw-bold">Hasta</label>
-                            <input type="date" class="form-control rounded-0 form-control-sm" id="fecha_fin" name="fecha_fin" required>
+                            <input type="date" class="form-control rounded-0 form-control-sm" id="fecha_fin" name="fecha_fin" max="<?php echo date('Y-m-d'); ?>" required>
                         </div>
                         <div class="col-md-3">
                             <button type="submit" class="btn btn-dark btn-sm rounded-0 px-4 fw-bold w-100 text-nowrap" name="accion" value="pdf_pagos">
@@ -122,3 +122,4 @@
 </div>
 
 <?php require_once("comunes/pie.php"); ?>
+<script src="js/admin.js"></script>

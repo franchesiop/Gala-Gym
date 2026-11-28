@@ -54,7 +54,7 @@ function consultar(){
             }
         ],
         language: {
-            url: "https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json"
+            url: "DataTables/es-ES.json"
         }
     });
 }
@@ -237,11 +237,11 @@ function agregarFilaEjercicio(id_ejercicio = "", nombre_ejercicio = "", series =
                 </div>
             </div>
             <div class="col-3">
-                <input type="text" class="form-control rounded-0 input-series" name="series[]" value="${series}" placeholder="Ej: 4" required>
+                <input type="text" class="form-control rounded-0 input-series" name="series[]" value="${series}" required>
                 <span class="text-danger small s-error-series"></span>
             </div>
             <div class="col-3">
-                <input type="text" class="form-control rounded-0 input-reps" name="repeticiones[]" value="${repeticiones}" placeholder="Ej: 10-12" required>
+                <input type="text" class="form-control rounded-0 input-reps" name="repeticiones[]" value="${repeticiones}" required>
                 <span class="text-danger small s-error-reps"></span>
             </div>
             <div class="col-1 text-end">

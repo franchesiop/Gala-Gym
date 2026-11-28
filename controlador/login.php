@@ -16,12 +16,13 @@ if(is_file("vista/".$pagina.".php")){
             $m = $o->existe();
             
             if($m['resultado'] == 'existe'){
-                session_start(); 
-                
-            
-                $_SESSION['rol'] = $m['id_rol'];
-                $_SESSION['id_usuario'] = $m['id_usuario']; 
-            }
+             if (session_status() == PHP_SESSION_NONE) {
+             session_start();
+             }
+    
+    $_SESSION['rol'] = $m['id_rol'];
+    $_SESSION['id_usuario'] = $m['id_usuario']; 
+}
             
            
             echo json_encode($m);

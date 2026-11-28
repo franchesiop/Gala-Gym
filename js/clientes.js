@@ -1,4 +1,4 @@
-// Variable global para controlar la instancia de DataTables
+// variable global para controlar la instancia de datatables
 var tablaClientes;
 
 function consultar(){
@@ -9,8 +9,8 @@ function consultar(){
 
     tablaClientes = $('#tablaClientes').DataTable({
         autoWidth: false,
-        order: [],                       // sin orden inicial (como empleados)
-        lengthChange: false,             // quita "Mostrar X registros"
+        order: [],                       
+        lengthChange: false,             
         layout: {
             topStart: { div: { html: '<h6 class="fw-bold text-uppercase m-0"><i class="bi bi-person"></i> Clientes</h6>' } },
             topEnd: [
@@ -25,11 +25,11 @@ function consultar(){
             dataSrc: "mensaje"
         },
         columns: [
-            { data: "cedula",       type: "string" },   // evita alineación derecha
+            { data: "cedula",       type: "string" }, 
             { data: "nombre" },
             { data: "apellido" },
             { data: "telefono",     type: "string" },
-            { data: "correo",       visible: false },   // oculta de verdad
+            { data: "correo",       visible: false },   
             { data: "id_membresia", visible: false },
             {
                 data: null,
@@ -44,7 +44,7 @@ function consultar(){
             }
         ],
         language: {
-            url: "https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json"
+            url: "DataTables/es-ES.json"
         }
     });
 }
@@ -213,6 +213,7 @@ function validarkeyup(er,etiqueta,etiquetamensaje,mensaje){
 
 // funcion para llenar el formulario
 function pone(pos){
+    limpia();
     var d = tablaClientes.row($(pos).closest('tr')).data();
 
     $("#cedulaCliente").val(d.cedula);
@@ -253,25 +254,25 @@ function enviaAjax(datos){
             try{
                 var lee = JSON.parse(respuesta);
                 
-                // Se eliminó la validación 'consultar' porque DataTables lo dibuja automáticamente
+                
                 if(lee.resultado == 'incluir'){
                     mostrarMensaje(lee.mensaje);
                     if(lee.mensaje == 'Cliente Registrado'){
                         $("#modalUsuario").modal("hide");
-                        consultar(); // Esto recargará DataTables automáticamente
+                        consultar();
                     }
                 }
                 else if(lee.resultado == 'modificar'){
                     mostrarMensaje(lee.mensaje);
                     if(lee.mensaje == 'Cliente Modificado'){
                         $("#modalUsuario").modal("hide");
-                        consultar(); // Esto recargará DataTables automáticamente
+                        consultar();
                     }
                 }
                 else if(lee.resultado == 'eliminar'){
                     mostrarMensaje(lee.mensaje);
                     if(lee.mensaje == 'Cliente Eliminado'){
-                        consultar(); // Esto recargará DataTables automáticamente
+                        consultar(); 
                     }
                 } 
                 else if(lee.resultado == "error"){
@@ -319,4 +320,12 @@ function limpia(){
     $("#correoCliente").val("");
     $("#membresiaCliente").val("");
     $("#contraCliente").val("");
+
+    $("#scedulaCliente").text("");
+    $("#snombreCliente").text("");
+    $("#sapellidoCliente").text("");
+    $("#stlfCliente").text("");
+    $("#scorreoCliente").text("");
+    $("#smembresiaCliente").text("");
+    $("#scontraCliente").text("");
 }

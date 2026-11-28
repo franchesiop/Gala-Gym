@@ -45,18 +45,51 @@ class pago extends datos {
         $r = array();
         
         try{
+            $referenciaLimpia = trim((string)$this->referencia);
+            $periodos = (int)$this->cantidad_periodos;
+
+            if (empty($this->id_cliente) || empty($this->id_membresia) || empty($this->id_metodo) || $periodos <= 0 || strlen($referenciaLimpia) < 4) {
+                $r['resultado'] = 'error';
+                $r['mensaje'] = 'Datos del pago incompletos o inválidos.';
+                return $r;
+            }
+
+            // Verificar que la referencia no esté duplicada en pagos pendientes o aprobados
+            $verificarRef = $co->prepare("SELECT id_pago FROM pago WHERE referencia = :referencia AND estado_pago != 2");
+            $verificarRef->bindParam(':referencia', $referenciaLimpia);
+            $verificarRef->execute();
+
+            if ($verificarRef->fetch(PDO::FETCH_ASSOC)) {
+                $r['resultado'] = 'error';
+                $r['mensaje'] = 'Este número de referencia ya fue registrado anteriormente.';
+                return $r;
+            }
+
+            // Obtener el precio real de la membresía desde la BD para evitar manipulación del monto
+            $consultaPlan = $co->prepare("SELECT monto FROM membresia WHERE id_membresia = :id_membresia");
+            $consultaPlan->bindParam(':id_membresia', $this->id_membresia);
+            $consultaPlan->execute();
+            $plan = $consultaPlan->fetch(PDO::FETCH_ASSOC);
+
+            if (!$plan) {
+                $r['resultado'] = 'error';
+                $r['mensaje'] = 'La membresía seleccionada no es válida.';
+                return $r;
+            }
+
+            $montoReal = $plan['monto'] * $periodos;
             $fechaActual = date('Y-m-d');
             
             $inc = $co->prepare("INSERT INTO pago(fecha, monto, id_cliente, id_membresia, referencia, id_metodo, cantidad_periodos)
                                  VALUES (:fecha, :monto, :id_cliente, :id_membresia, :referencia, :id_metodo, :cantidad)");
             
             $inc->bindParam(':fecha', $fechaActual);
-            $inc->bindParam(':monto', $this->monto);
+            $inc->bindParam(':monto', $montoReal);
             $inc->bindParam(':id_cliente', $this->id_cliente);
             $inc->bindParam(':id_membresia', $this->id_membresia);
-            $inc->bindParam(':referencia', $this->referencia);
+            $inc->bindParam(':referencia', $referenciaLimpia);
             $inc->bindParam(':id_metodo', $this->id_metodo);
-            $inc->bindParam(':cantidad', $this->cantidad_periodos);
+            $inc->bindParam(':cantidad', $periodos);
             
             $inc->execute();
 

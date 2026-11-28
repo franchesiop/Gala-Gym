@@ -13,7 +13,7 @@
     <span class="fw-bold text-uppercase small" style="letter-spacing: 1px;">Gala Gym</span>
 </div>
 
-<!-- sidebar -->>
+<!-- sidebar -->
 <nav class="col-md-3 col-lg-2 d-md-block bg-dark text-white min-vh-100 p-0 shadow collapse" id="sidebarMenu">
     <!-- encabezado y logo (oculto en phones) -->
     <div class="p-4 text-center mt-3 mb-2 d-none d-md-block">

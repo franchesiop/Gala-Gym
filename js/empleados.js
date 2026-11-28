@@ -45,7 +45,7 @@ function consultar(){
             }
         ],
         language: {
-            url: "https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json"
+            url: "DataTables/es-ES.json"
         }
     });
 }
@@ -206,6 +206,7 @@ function validarkeyup(er,etiqueta,etiquetamensaje,mensaje){
 
 // funcion para llenar el formulario usando los datos nativos de DataTables
 function pone(pos){
+    limpia();
     var d = tablaEmpleados.row($(pos).closest('tr')).data();
 
     $("#cedulaEmpleado").val(d.cedula);
@@ -313,4 +314,12 @@ function limpia(){
     $("#correoEmpleado").val("");
     $("#rolEmpleado").val("");
     $("#contraEmpleado").val("");
+
+    $("#scedulaEmpleado").text("");
+    $("#snombreEmpleado").text("");
+    $("#sapellidoEmpleado").text("");
+    $("#stlfEmpleado").text("");
+    $("#scorreoEmpleado").text("");
+    $("#srolEmpleado").text("");
+    $("#scontraEmpleado").text("");
 }

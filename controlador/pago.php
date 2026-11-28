@@ -25,10 +25,15 @@ if(is_file("vista/".$pagina.".php")){
                 break;
 
             case 'incluir':
-                
-                $id_cliente = isset($_SESSION['id_usuario']) ? $_SESSION['id_usuario'] : 0;
-                
-                $o->set_idCliente($id_cliente);
+                if (!isset($_SESSION['id_usuario']) || empty($_SESSION['id_usuario'])) {
+                    echo json_encode([
+                        'resultado' => 'error',
+                        'mensaje' => 'Tu sesión ha expirado. Inicia sesión nuevamente.'
+                    ]);
+                    break;
+                }
+
+                $o->set_idCliente($_SESSION['id_usuario']);
                 $o->set_idMembresia($_POST['id_membresia']);
                 $o->set_cantidadPeriodos($_POST['cantidad']);
                 $o->set_idMetodo($_POST['id_metodo']);

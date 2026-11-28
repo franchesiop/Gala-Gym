@@ -21,15 +21,15 @@
                         <thead class="table-light">
                             <tr class="text-muted">
                                 <th class="d-none">ID PAGO</th>
-                <th class="d-none">CÉDULA</th>
-                
-                <!-- Estas 6 columnas son las visibles en pantalla -->
-                <th><i class="bi bi-calendar-event"></i> FECHA</th>
-                <th><i class="bi bi-person-circle"></i> CLIENTE</th>
-                <th><i class="bi bi-receipt"></i> REFERENCIA</th>
-                <th><i class="bi bi-currency-dollar"></i> MONTO</th>
-                <th><i class="bi bi-info-circle"></i> ESTADO</th>
-                <th class="text-center"><i class="bi bi-gear"></i> OPCIONES</th>
+                                <th class="d-none">CÉDULA</th>
+                                
+                                <!-- Estas 6 columnas son las visibles en pantalla -->
+                                <th><i class="bi bi-calendar-event"></i> FECHA</th>
+                                <th><i class="bi bi-person-circle"></i> CLIENTE</th>
+                                <th><i class="bi bi-receipt"></i> REFERENCIA</th>
+                                <th><i class="bi bi-currency-dollar"></i> MONTO</th>
+                                <th><i class="bi bi-info-circle"></i> ESTADO</th>
+                                <th class="text-center"><i class="bi bi-gear"></i> OPCIONES</th>
                             </tr>
                         </thead>
                         <tbody class="fw-bold"></tbody>
@@ -45,15 +45,15 @@
 <div class="modal fade" id="modalPago" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
    <div class="modal-dialog modal-dialog-centered">
      <div class="modal-content rounded-0 border-0 shadow">
-       <div class="modal-header bg-dark text-white rounded-0">
+       <div class="modal-header bg-dark text-white rounded-0 py-2 px-3">
          <h5 class="modal-title fw-bold small text-uppercase">Registro de Pago Manual</h5>
          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
        </div>
-       <div class="modal-body p-4">
+       <div class="modal-body px-4 py-3">
             <form id="formPago">
-                <div class="mb-3">
-                    <label class="form-label small fw-bold">CLIENTE</label>
-                    <div class="input-group">
+                <div class="mb-2">
+                    <label class="form-label small fw-bold mb-1">CLIENTE</label>
+                    <div class="input-group input-group-sm">
                         <input type="hidden" id="idCliente" name="idCliente">
                         <input type="text" class="form-control rounded-0 border-end-0 bg-white" id="clienteInfo" placeholder="Seleccione un cliente..." readonly required>
                         <button class="btn btn-dark rounded-0 px-3 fw-bold text-nowrap" type="button" id="listarClienteBtn">
@@ -64,46 +64,53 @@
                 </div>
                 
                 <div class="row">
-                    <div class="col-6 mb-3">
-                        <label class="form-label small fw-bold">MEMBRESÍA</label>
-                        <select id="idMembresia" name="idMembresia" class="form-select rounded-0" required>
+                    <div class="col-6 mb-2">
+                        <label class="form-label small fw-bold mb-1">MEMBRESÍA</label>
+                        <select id="idMembresia" name="idMembresia" class="form-select form-select-sm rounded-0" required>
                             <option value="" disabled selected>Seleccione...</option>
                         </select>
                         <span id="sidMembresia" class="text-danger small"></span>
                     </div>
-                    <div class="col-6 mb-3">
-                        <label class="form-label small fw-bold">PERÍODOS</label>
-                        <input type="number" class="form-control rounded-0" id="cantidadPeriodos" name="cantidadPeriodos" value="1" min="1" required>
+                    <div class="col-6 mb-2">
+                        <label class="form-label small fw-bold mb-1">PERÍODOS</label>
+                        <input type="number" class="form-control form-control-sm rounded-0" id="cantidadPeriodos" name="cantidadPeriodos" value="1" min="1" required>
                         <span id="scantidadPeriodos" class="text-danger small"></span>
                     </div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label small fw-bold">MÉTODO DE PAGO</label>
-                    <select id="idMetodo" name="idMetodo" class="form-select rounded-0" required>
-                        <option value="" disabled selected>Seleccione método...</option>
-                    </select>
-                    <span id="sidMetodo" class="text-danger small"></span>
+                <div class="row">
+                    <div class="col-6 mb-2">
+                        <label class="form-label small fw-bold mb-1">MÉTODO DE PAGO</label>
+                        <select id="idMetodo" name="idMetodo" class="form-select form-select-sm rounded-0" required>
+                            <option value="" disabled selected>Seleccione método...</option>
+                        </select>
+                        <span id="sidMetodo" class="text-danger small"></span>
+                    </div>
+                    <div class="col-6 mb-2">
+                        <label class="form-label small fw-bold mb-1">FECHA DEL PAGO</label>
+                        <input type="date" class="form-control form-control-sm rounded-0" id="fechaPago" name="fechaPago" value="<?php echo date('Y-m-d'); ?>" max="<?php echo date('Y-m-d'); ?>" required>
+                        <span id="sfechaPago" class="text-danger small"></span>
+                    </div>
                 </div>
 
                 <div class="row">
-                    <div class="col-6 mb-3">
-                        <label class="form-label small fw-bold">REFERENCIA</label>
-                        <input type="text" class="form-control rounded-0" id="referencia" name="referencia" required>
+                    <div class="col-6 mb-0">
+                        <label class="form-label small fw-bold mb-1">REFERENCIA</label>
+                        <input type="text" class="form-control form-control-sm rounded-0" id="referencia" name="referencia" required>
                         <span id="sreferencia" class="text-danger small"></span>
                     </div>
-                    <div class="col-6 mb-3">
-                        <label class="form-label small fw-bold">MONTO ($)</label>
-                        <input type="text" class="form-control rounded-0" id="monto" name="monto" required>
+                    <div class="col-6 mb-0">
+                        <label class="form-label small fw-bold mb-1">MONTO ($)</label>
+                        <input type="text" class="form-control form-control-sm rounded-0 bg-light fw-bold" id="monto" name="monto" readonly required>
                         <span id="smonto" class="text-danger small"></span>
                     </div>
                 </div>
             </form>
        </div>
-       <div class="modal-footer d-flex justify-content-between">
+       <div class="modal-footer d-flex justify-content-between py-2 px-4">
           <div class="ms-auto">
-            <button type="button" data-bs-dismiss="modal" class="btn btn-outline-secondary rounded-0 small fw-bold me-2">CANCELAR</button>
-            <button type="button" class="btn btn-dark rounded-0 small fw-bold px-4" id="btnGuardar">INCLUIR</button>
+            <button type="button" data-bs-dismiss="modal" class="btn btn-outline-secondary btn-sm rounded-0 small fw-bold me-2">CANCELAR</button>
+            <button type="button" class="btn btn-dark btn-sm rounded-0 small fw-bold px-4" id="btnGuardar">INCLUIR</button>
           </div>
        </div>
     </div>
@@ -193,9 +200,6 @@
 </div>
 
 <?php 
-require_once("comunes/modal.php"); 
-require_once("comunes/modal_confirmar.php"); 
-require_once("comunes/modal_rechazar.php");  
 require_once("comunes/pie.php"); 
 ?>
-<script src="js/clientes_pagos.js?v="></script>
+<script src="js/clientes_pagos.js"></script>

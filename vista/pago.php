@@ -1,25 +1,25 @@
 <?php require_once("comunes/encabezado.php"); ?>
 
 <!-- Menú Superior idéntico al de Rutinas -->
-<nav class="navbar navbar-expand bg-white border-bottom shadow-sm sticky-top py-3">
+<nav class="navbar navbar-expand bg-white border-bottom shadow-sm sticky-top py-2 py-sm-3">
     <div class="container">
-        <span class="navbar-brand fw-bolder text-dark text-uppercase m-0">
+        <span class="navbar-brand fw-bolder text-dark text-uppercase m-0 fs-6 fs-sm-5">
             <i class="bi bi-lightning-charge-fill me-1"></i>Gala Gym
         </span>
 
-        <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <ul class="navbar-nav ms-auto align-items-center gap-0 gap-sm-1">
             <li class="nav-item">
-                <a href="?pagina=clientes_rutina" class="nav-link text-secondary text-uppercase small fw-bold px-3">
+                <a href="?pagina=clientes_rutina" class="nav-link text-secondary text-uppercase small fw-bold px-1 px-sm-3">
                     <i class="bi bi-lightning-charge me-1"></i>Rutinas
                 </a>
             </li>
             <li class="nav-item">
-                <a href="?pagina=pago" class="nav-link active fw-bold text-dark text-uppercase small px-3">
+                <a href="?pagina=pago" class="nav-link active fw-bold text-dark text-uppercase small px-1 px-sm-3">
                     <i class="bi bi-credit-card me-1"></i>Pagos
                 </a>
             </li>
-            <li class="nav-item border-start ms-2 ps-2">
-                <a href="?pagina=logout" class="nav-link text-danger text-uppercase small fw-bold px-3">
+            <li class="nav-item border-start ms-1 ps-1 ms-sm-2 ps-sm-2">
+                <a href="?pagina=logout" class="nav-link text-danger text-uppercase small fw-bold px-1 px-sm-3">
                     <i class="bi bi-box-arrow-right me-1"></i>Salir
                 </a>
             </li>
@@ -27,7 +27,7 @@
     </div>
 </nav>
 
-<main class="bg-light min-vh-100 py-5">
+<main class="bg-light min-vh-100 py-3 py-md-5">
     <div class="container">
         
         <!-- Encabezado alineado al nuevo estilo -->
@@ -136,25 +136,25 @@
                 </h5>
                 <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body p-4 bg-light">
+            <div class="modal-body p-3 p-sm-4 bg-light">
                 <p class="small text-muted mb-3 text-center">Verifica que la información de tu transferencia sea correcta antes de notificarla:</p>
                 
                 <ul class="list-group list-group-flush rounded-3 border small mb-3 overflow-hidden shadow-sm">
-                    <li class="list-group-item d-flex justify-content-between align-items-center bg-white py-3">
+                    <li class="list-group-item d-flex justify-content-between align-items-center gap-2 bg-white py-3">
                         <span class="fw-bold text-secondary">PLAN SELECCIONADO</span>
-                        <span class="fw-bold text-dark" id="confPlan"></span>
+                        <span class="fw-bold text-dark text-end" id="confPlan"></span>
                     </li>
-                    <li class="list-group-item d-flex justify-content-between align-items-center bg-white py-3">
+                    <li class="list-group-item d-flex justify-content-between align-items-center gap-2 bg-white py-3">
                         <span class="fw-bold text-secondary">PERÍODOS / CANTIDAD</span>
-                        <span class="fw-bold text-dark" id="confCantidad"></span>
+                        <span class="fw-bold text-dark text-end" id="confCantidad"></span>
                     </li>
-                    <li class="list-group-item d-flex justify-content-between align-items-center bg-white py-3">
+                    <li class="list-group-item d-flex justify-content-between align-items-center gap-2 bg-white py-3">
                         <span class="fw-bold text-secondary">MONTO TOTAL</span>
-                        <span class="fw-bold text-success fs-6" id="confMonto"></span>
+                        <span class="fw-bold text-success fs-6 text-end" id="confMonto"></span>
                     </li>
-                    <li class="list-group-item d-flex justify-content-between align-items-center bg-white py-3">
+                    <li class="list-group-item d-flex justify-content-between align-items-center gap-2 bg-white py-3">
                         <span class="fw-bold text-secondary">REFERENCIA INGRESADA</span>
-                        <span class="fw-bold text-dark" id="confReferencia"></span>
+                        <span class="fw-bold text-dark text-end" id="confReferencia"></span>
                     </li>
                 </ul>
 
@@ -163,9 +163,9 @@
                     <span class="small fw-bold text-dark" id="confDatosDestino"></span>
                 </div>
             </div>
-            <div class="modal-footer justify-content-between border-0 bg-white p-4 rounded-bottom-4">
-                <button type="button" data-bs-dismiss="modal" class="btn btn-outline-secondary rounded-3 small fw-bold px-4">CANCELAR</button>
-                <button type="button" class="btn btn-dark rounded-3 small fw-bold px-5 shadow-sm" id="btnConfirmarEnvio">ENVIAR</button>
+            <div class="modal-footer justify-content-between gap-2 border-0 bg-white p-3 p-sm-4 rounded-bottom-4">
+                <button type="button" data-bs-dismiss="modal" class="btn btn-outline-secondary rounded-3 small fw-bold px-3 px-sm-4">CANCELAR</button>
+                <button type="button" class="btn btn-dark rounded-3 small fw-bold px-4 px-sm-5 shadow-sm" id="btnConfirmarEnvio">ENVIAR</button>
             </div>
         </div>
     </div>

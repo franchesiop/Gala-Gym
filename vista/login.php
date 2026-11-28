@@ -16,14 +16,14 @@
                 <form id="formLogin">
                     <div class="mb-3">
                         <label class="form-label small fw-bold">Correo Electrónico</label>
-                        <input type="email" name="correo" id="correo" class="form-control rounded-pill border-light bg-light py-2 px-3" 
+                        <input type="email" name="correo" id="correo" class="form-control rounded-pill border-secondary-subtle py-2 px-3" 
                                placeholder="nombre@ejemplo.com" required>
                         <span id="scorreo" class="text-danger small fw-bold"></span>
                     </div>
 
                     <div class="mb-4">
                         <label class="form-label small fw-bold">Contraseña</label>
-                        <input type="password" name="contrasena" id="contrasena" class="form-control rounded-pill border-light bg-light py-2 px-3" 
+                        <input type="password" name="contrasena" id="contrasena" class="form-control rounded-pill border-secondary-subtle py-2 px-3" 
                                placeholder="••••••••" required>
                         <span id="scontrasena" class="text-danger small fw-bold"></span>
                     </div>
@@ -36,7 +36,9 @@
                 </form>
 
                 <div class="text-center mt-3">
-                    <a href="?pagina=registro" class="text-decoration-none text-muted small fw-bold">¿No tienes cuenta? Regístrate</a>
+                    <a href="index.php" class="text-decoration-none text-muted small fw-bold">
+                        <i class="bi bi-arrow-left me-1"></i>Volver al inicio
+                    </a>
                 </div>
             </div>
         </div>

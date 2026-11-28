@@ -20,6 +20,7 @@ if(is_file("vista/".$pagina.".php")){
                 $o->set_idCliente($_POST['idCliente']);
                 $o->set_idMembresia($_POST['idMembresia']);
                 $o->set_idMetodo($_POST['idMetodo']);
+                $o->set_fecha($_POST['fechaPago']);
                 $o->set_monto($_POST['monto']);
                 $o->set_referencia($_POST['referencia']);
                 $o->set_cantidadPeriodos($_POST['cantidadPeriodos']);

@@ -17,7 +17,6 @@ class clientes_rutina extends datos {
         $co->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $datos = [];
         try {
-            // Traemos también la imagen para el modal de ejercicios
             $resultado = $co->query("SELECT id_ejercicio, nombre, imagen FROM ejercicio ORDER BY nombre ASC");
             $datos = $resultado->fetchAll(PDO::FETCH_ASSOC); 
         } catch(Exception $e) {
@@ -31,17 +30,14 @@ class clientes_rutina extends datos {
         $co->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $r = array();
         try {
-            // Extraemos los datos de racha y calculamos los días de diferencia directo en SQL
             $stmtCliente = $co->prepare("SELECT racha_actual, fecha_ultimo_entrenamiento, CURDATE() as hoy, DATEDIFF(CURDATE(), fecha_ultimo_entrenamiento) as dias_diferencia FROM cliente WHERE id_cliente = :id_cliente");
             $stmtCliente->bindParam(':id_cliente', $this->id_cliente);
             $stmtCliente->execute();
             $datosCliente = $stmtCliente->fetch(PDO::FETCH_ASSOC);
             
             $racha = $datosCliente['racha_actual'] ? (int)$datosCliente['racha_actual'] : 0;
-            // Si es null (como el usuario Luis Alvarado[cite: 9]), ponemos 99 días por defecto para que baje a 0
             $dias_diff = $datosCliente['dias_diferencia'] === null ? 99 : (int)$datosCliente['dias_diferencia'];
 
-            // LÓGICA DE CORRECCIÓN: Si pasaron 2 o más días, la racha murió. La bajamos a 0 y actualizamos la BD.
             if ($dias_diff >= 2) {
                 $racha = 0;
                 $upd = $co->prepare("UPDATE cliente SET racha_actual = 0 WHERE id_cliente = :id_cliente");
@@ -53,7 +49,6 @@ class clientes_rutina extends datos {
             $r['fecha_ultimo_entrenamiento'] = $datosCliente['fecha_ultimo_entrenamiento'];
             $r['dias_diferencia'] = $dias_diff;
             
-            // Extraemos las rutinas 
             $sql = "SELECT id_rutina, nombre FROM rutina WHERE id_cliente = :id_cliente";
             $stmt = $co->prepare($sql);
             $stmt->bindParam(':id_cliente', $this->id_cliente);
@@ -63,13 +58,14 @@ class clientes_rutina extends datos {
             $respuesta = '';
             if($resultado){
                 foreach($resultado as $fila){
+                    $nombreSeguro = htmlspecialchars($fila['nombre'], ENT_QUOTES, 'UTF-8');
                     $respuesta .= '<div class="col-md-6 col-lg-4">';
                     $respuesta .= '<div class="card h-100 border-0 shadow rounded-4 bg-white">';
                     $respuesta .= '<div class="card-body p-4 d-flex flex-column">';
-                    $respuesta .= '<h5 class="fw-bold text-uppercase text-dark mb-1">'.$fila['nombre'].'</h5>';
+                    $respuesta .= '<h5 class="fw-bold text-uppercase text-dark mb-1">'.$nombreSeguro.'</h5>';
                     $respuesta .= '<p class="text-muted small mb-4">Rutina personalizada</p>';
                     $respuesta .= '<div class="mt-auto d-flex justify-content-between align-items-center gap-2">';
-                    $respuesta .= '<button class="btn btn-dark rounded-3 fw-bold small flex-grow-1 shadow" onclick="abrirEntrenamiento('.$fila['id_rutina'].', \''.$fila['nombre'].'\')"><i class="bi bi-play-fill me-1"></i> ENTRENAR</button>';
+                    $respuesta .= '<button class="btn btn-dark rounded-3 fw-bold small flex-grow-1 shadow" onclick="abrirEntrenamiento('.$fila['id_rutina'].', \''.$nombreSeguro.'\')"><i class="bi bi-play-fill me-1"></i> ENTRENAR</button>';
                     $respuesta .= '<button class="btn btn-light border-0 shadow-sm rounded-3 p-2 text-dark" onclick="editarRutina('.$fila['id_rutina'].')" title="Editar"><i class="bi bi-pencil-square"></i></button>';
                     $respuesta .= '<button class="btn btn-light border-0 shadow-sm rounded-3 p-2 text-danger" onclick="modalEliminarRutina('.$fila['id_rutina'].')" title="Eliminar"><i class="bi bi-trash3"></i></button>';
                     $respuesta .= '</div>';
@@ -223,8 +219,9 @@ class clientes_rutina extends datos {
         try {
             $co->beginTransaction();
             
-            $stmtRutina = $co->prepare("SELECT id_cliente FROM rutina WHERE id_rutina = :id_rutina");
+            $stmtRutina = $co->prepare("SELECT id_cliente FROM rutina WHERE id_rutina = :id_rutina AND id_cliente = :id_cliente");
             $stmtRutina->bindParam(':id_rutina', $this->id_rutina);
+            $stmtRutina->bindParam(':id_cliente', $this->id_cliente);
             $stmtRutina->execute();
             $rutina = $stmtRutina->fetch(PDO::FETCH_ASSOC);
 
@@ -242,7 +239,9 @@ class clientes_rutina extends datos {
                 throw new Exception("Cliente no encontrado.");
             }
 
-            $stmtDiff = $co->query("SELECT CURDATE() as hoy, DATEDIFF(CURDATE(), '".$cliente['fecha_ultimo_entrenamiento']."') as dias_diferencia");
+            $stmtDiff = $co->prepare("SELECT CURDATE() as hoy, DATEDIFF(CURDATE(), :fecha_ultimo) as dias_diferencia");
+            $stmtDiff->bindParam(':fecha_ultimo', $cliente['fecha_ultimo_entrenamiento']);
+            $stmtDiff->execute();
             $fechas = $stmtDiff->fetch(PDO::FETCH_ASSOC);
             
             $dias_diff = $fechas['dias_diferencia'];

@@ -51,12 +51,30 @@ class clientes_pagos extends datos {
         $co->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $r = array();
         try{
+            // Obtener cliente y membresía asociados al pago antes de aprobar
+            $buscar = $co->prepare("SELECT id_cliente, id_membresia FROM pago WHERE id_pago = :idPago");
+            $buscar->bindParam(':idPago', $this->idPago);
+            $buscar->execute();
+            $pago = $buscar->fetch(PDO::FETCH_ASSOC);
+
+            if (!$pago) {
+                $r['resultado'] = 'error';
+                $r['mensaje'] = 'No se encontró el registro de pago.';
+                return $r;
+            }
+
             $eli = $co->prepare("UPDATE pago SET estado_pago = 1 WHERE id_pago = :idPago");
             $eli->bindParam(':idPago', $this->idPago);
             $eli->execute();
 
+            // Actualizar la membresía activa del cliente
+            $actCliente = $co->prepare("UPDATE cliente SET id_membresia = :idMembresia WHERE id_cliente = :idCliente");
+            $actCliente->bindParam(':idMembresia', $pago['id_membresia']);
+            $actCliente->bindParam(':idCliente', $pago['id_cliente']);
+            $actCliente->execute();
+
             $r['resultado'] = 'aprobar';
-            $r['mensaje'] = 'Pago Aprobado exitosamente';
+            $r['mensaje'] = 'Pago Aprobado y Membresía Actualizada';
         } catch(Exception $e) {
             $r['resultado'] = 'error';
             $r['mensaje'] = $e->getMessage();
@@ -87,19 +105,67 @@ class clientes_pagos extends datos {
         $co->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $r = array();
         try{
-            $fecha_actual = date("Y-m-d");
+            $referenciaLimpia = trim((string)$this->referencia);
+            $periodos = (int)$this->cantidadPeriodos;
+            $fechaPago = trim((string)$this->fecha);
+            $hoy = date('Y-m-d');
+
+            if (empty($this->idCliente) || empty($this->idMembresia) || empty($this->idMetodo) || $periodos <= 0 || strlen($referenciaLimpia) < 4) {
+                $r['resultado'] = 'error';
+                $r['mensaje'] = 'Datos del pago incompletos o inválidos.';
+                return $r;
+            }
+
+            // Validar formato y coherencia de la fecha
+            $d = DateTime::createFromFormat('Y-m-d', $fechaPago);
+            if (!$d || $d->format('Y-m-d') !== $fechaPago || $fechaPago > $hoy) {
+                $r['resultado'] = 'error';
+                $r['mensaje'] = 'La fecha del pago no es válida o es futura.';
+                return $r;
+            }
+
+            // Verificar que la referencia no esté duplicada en pagos pendientes o aprobados
+            $verificarRef = $co->prepare("SELECT id_pago FROM pago WHERE referencia = :referencia AND estado_pago != 2");
+            $verificarRef->bindParam(':referencia', $referenciaLimpia);
+            $verificarRef->execute();
+
+            if ($verificarRef->fetch(PDO::FETCH_ASSOC)) {
+                $r['resultado'] = 'error';
+                $r['mensaje'] = 'Este número de referencia ya fue registrado anteriormente.';
+                return $r;
+            }
+
+            // Obtener precio real de la membresía desde la BD
+            $consultaPlan = $co->prepare("SELECT monto FROM membresia WHERE id_membresia = :idMembresia");
+            $consultaPlan->bindParam(':idMembresia', $this->idMembresia);
+            $consultaPlan->execute();
+            $plan = $consultaPlan->fetch(PDO::FETCH_ASSOC);
+
+            if (!$plan) {
+                $r['resultado'] = 'error';
+                $r['mensaje'] = 'La membresía seleccionada no es válida.';
+                return $r;
+            }
+
+            $montoReal = $plan['monto'] * $periodos;
             
             $inc = $co->prepare("INSERT INTO pago(fecha, monto, id_cliente, id_membresia, referencia, id_metodo, cantidad_periodos, estado_pago)
             VALUES (:fecha, :monto, :idCliente, :idMembresia, :referencia, :idMetodo, :cantidadPeriodos, 1)");
 
-            $inc->bindParam(':fecha', $fecha_actual);
-            $inc->bindParam(':monto', $this->monto);
+            $inc->bindParam(':fecha', $fechaPago);
+            $inc->bindParam(':monto', $montoReal);
             $inc->bindParam(':idCliente', $this->idCliente);
             $inc->bindParam(':idMembresia', $this->idMembresia);
-            $inc->bindParam(':referencia', $this->referencia);
+            $inc->bindParam(':referencia', $referenciaLimpia);
             $inc->bindParam(':idMetodo', $this->idMetodo);
-            $inc->bindParam(':cantidadPeriodos', $this->cantidadPeriodos);
+            $inc->bindParam(':cantidadPeriodos', $periodos);
             $inc->execute();
+
+            // Actualizar la membresía activa del cliente
+            $actCliente = $co->prepare("UPDATE cliente SET id_membresia = :idMembresia WHERE id_cliente = :idCliente");
+            $actCliente->bindParam(':idMembresia', $this->idMembresia);
+            $actCliente->bindParam(':idCliente', $this->idCliente);
+            $actCliente->execute();
 
             $r['resultado'] = 'incluir';
             $r['mensaje'] = 'Pago Manual Registrado y Aprobado';
@@ -121,7 +187,7 @@ class clientes_pagos extends datos {
     function listar_membresias(){
         $co = $this->conecta(); 
         try {
-            $resultado = $co->query("SELECT id_membresia, tipo FROM membresia");
+            $resultado = $co->query("SELECT id_membresia, tipo, monto FROM membresia");
             return $resultado->fetchAll(PDO::FETCH_ASSOC); 
         } catch(Exception $e) { return []; }
     }

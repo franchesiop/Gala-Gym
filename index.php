@@ -57,7 +57,7 @@ if($nivel != ""){
     
     // si un cliente intenta entrar a modulos de los empleados
     if(($pagina == "clientes" || $pagina == "rutinas" || $pagina == "empleados") && $nivel == 2){
-        $pagina = "principal_cliente";
+        $pagina = "clientes_rutina";
     }
 }
 

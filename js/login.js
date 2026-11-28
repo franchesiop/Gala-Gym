@@ -16,7 +16,7 @@ $(document).ready(function(){
         validarkeyup(/^[a-zA-Z0-9!@#$%^&*]{8,20}$/, $(this), $("#scontrasena"), "Entre 8 y 20 caracteres");
     });
 
-    // Capturar el submit del formulario
+    // Capturar el submit del formulario (funciona con clic y con Enter)
     $("#formLogin").on("submit", function(e){
         e.preventDefault(); // evita que recargue la página
         
@@ -33,11 +33,11 @@ $(document).ready(function(){
 
 function validarEnvio() {
     if(validarkeyup(/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,10}$/, $("#correo"), $("#scorreo"), "Formato inválido") == 0){
-        mostrarMensaje("El correo ingresado no es válido.");    
+        mostrarMensaje("El correo ingresado no es válido.", "warning");    
         return false;                   
     }
     else if(validarkeyup(/^[a-zA-Z0-9!@#$%^&*]{8,20}$/, $("#contrasena"), $("#scontrasena"), "Mínimo 8 caracteres") == 0){
-        mostrarMensaje("La contraseña no cumple con el formato.");
+        mostrarMensaje("La contraseña no cumple con el formato.", "warning");
         return false;
     }
     return true;
@@ -60,29 +60,30 @@ function enviaAjax(datos){
                     window.location.href = "."; 
                 } 
                 else if(lee.resultado == 'noexiste' || lee.resultado == 'error'){
-                    mostrarMensaje(lee.mensaje);
+                    mostrarMensaje(lee.mensaje, "error");
                 }
             } catch(e){
-                mostrarMensaje("Error en JSON: " + e.name);
+                mostrarMensaje("Error en JSON: " + e.name, "error");
             }
         },
         error: function(request, status, err){
-            mostrarMensaje("ERROR: " + request + status + err);
+            mostrarMensaje("ERROR: " + request + status + err, "error");
         }
     });
 }
 
 function validarkeypress(er,e){
-    key = e.keyCode;
-    tecla = String.fromCharCode(key);
-    a = er.test(tecla);
+    var key = e.keyCode || e.which;
+    if (key === 13) return; // Permite que Enter envíe el formulario
+    var tecla = String.fromCharCode(key);
+    var a = er.test(tecla);
     if(!a){
         e.preventDefault();
     }
 }
 
 function validarkeyup(er,etiqueta,etiquetamensaje,mensaje){
-    a = er.test(etiqueta.val());
+    var a = er.test(etiqueta.val());
     if(a){
         etiquetamensaje.text("");
         return 1;

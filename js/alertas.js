@@ -12,7 +12,6 @@ const swalGalaBase = Swal.mixin({
     customClass: customClassBase
 });
 
-// Reemplaza a modal.php (#mostrarModal)
 function mostrarMensaje(mensaje, icono = 'info') {
     Swal.fire({
         title: '<span class="text-uppercase fw-bolder text-secondary fs-6">Gala Gym</span>',
@@ -28,7 +27,6 @@ function mostrarMensaje(mensaje, icono = 'info') {
     });
 }
 
-// Reemplaza a modal_eliminar.php (#modal_eliminar)
 function alertaEliminar(callbackConfirmar) {
     swalGalaBase.fire({
         title: '¿Seguro que deseas eliminar este registro?',
@@ -49,7 +47,6 @@ function alertaEliminar(callbackConfirmar) {
     });
 }
 
-// Reemplaza a modal_confirmar.php (Aprobar pago)
 function alertaAprobarPago(callbackConfirmar) {
     swalGalaBase.fire({
         title: '¿Estás seguro de que deseas APROBAR este pago?',
@@ -70,7 +67,6 @@ function alertaAprobarPago(callbackConfirmar) {
     });
 }
 
-// Reemplaza a modal_rechazar.php (Rechazar pago)
 function alertaRechazarPago(callbackConfirmar) {
     swalGalaBase.fire({
         title: '¿Estás seguro de que deseas RECHAZAR este pago?',
@@ -87,6 +83,22 @@ function alertaRechazarPago(callbackConfirmar) {
     }).then((result) => {
         if (result.isConfirmed && typeof callbackConfirmar === 'function') {
             callbackConfirmar();
+        }
+    });
+}
+
+function alertaPagoEnviado() {
+    swalGalaBase.fire({
+        title: '¡Pago Enviado!',
+        text: 'Tu comprobante fue registrado exitosamente y está pendiente por verificación.',
+        icon: 'success',
+        iconColor: '#198754',
+        showCancelButton: false,
+        confirmButtonText: 'ENTENDIDO',
+        customClass: {
+            ...customClassBase,
+            actions: 'w-100 px-4 pb-3 d-flex justify-content-center',
+            confirmButton: 'btn btn-dark rounded-0 small fw-bold px-5 text-uppercase'
         }
     });
 }

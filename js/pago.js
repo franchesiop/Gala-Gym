@@ -49,7 +49,6 @@ $(document).ready(function(){
     });
 
     // Botón Enviar Principal -> Abre el Modal de Confirmación
-    // Botón Enviar Principal -> Abre el Modal de Confirmación
     $("#btnPagar").on("click", function(){
         if(validarEnvio()){
             var nombrePlan = $("#id_membresia option:selected").text();
@@ -59,7 +58,7 @@ $(document).ready(function(){
             
             // Extraer datos de la tarjeta seleccionada
             var metodoSeleccionado = $(".metodo-radio:checked");
-            var nombreBanco = metodoSeleccionado.data("banco").toUpperCase(); // Lo ponemos en mayúscula para que resalte
+            var nombreBanco = metodoSeleccionado.data("banco").toUpperCase();
             var cedula = metodoSeleccionado.data("cedula");
             var telefono = metodoSeleccionado.data("telefono");
 
@@ -161,7 +160,7 @@ function cargarMetodos() {
                             <h6 class="fw-bold m-0 text-uppercase">${item.banco}</h6>
                         </div>
                         <div class="small lh-sm">
-                            <div class="mb-1"><span class="text-muted">${label1}</span> <span class="fw-bold">${item.cedula}</span></div>
+                            <div class="mb-1"><span class="text-muted">${label1}</span> <span class="fw-bold text-break">${item.cedula}</span></div>
                             <div><span class="text-muted">${label2}</span> <span class="fw-bold">${item.telefono}</span></div>
                         </div>
                     </label>
@@ -176,19 +175,19 @@ function cargarMetodos() {
 // Validar todo antes de mandar el AJAX
 function validarEnvio() {
     if($("#id_membresia").val() == null || $("#id_membresia").val() == "") {
-        mostrarMensaje("Debe seleccionar un plan de membresía.");
+        mostrarMensaje("Debe seleccionar un plan de membresía.", "warning");
         return false;
     }
     else if($("#cantidad").val() == "" || $("#cantidad").val() <= 0) {
-        mostrarMensaje("La cantidad a pagar debe ser mayor a 0.");
+        mostrarMensaje("La cantidad a pagar debe ser mayor a 0.", "warning");
         return false;
     }
     else if($("#id_metodo").val() == "") {
-        mostrarMensaje("Debe seleccionar a qué cuenta realizó la transferencia.");
+        mostrarMensaje("Debe seleccionar a qué cuenta realizó la transferencia.", "warning");
         return false;
     }
     else if($("#referencia").val().trim() == "" || $("#referencia").val().length < 4) {
-        mostrarMensaje("Debe ingresar un número de referencia válido.");
+        mostrarMensaje("Debe ingresar un número de referencia válido.", "warning");
         return false;
     }
     return true;
@@ -208,33 +207,28 @@ function enviaAjax(datos) {
             try{
                 var lee = JSON.parse(respuesta);
                 if(lee.resultado == 'incluir'){
-                    mostrarMensaje(lee.mensaje);
+                    alertaPagoEnviado();
                     // Limpiar el formulario
-                    $("#formPago")[0].reset();
-                    $("#textoMonto").text("$0.00");
-                    $("#id_metodo").val("");
-                    // Deshabilitar y limpiar referencia
-                    $("#referencia").prop("disabled", true).attr("placeholder", "Selecciona un método primero").val("");
-                    // Quitar la selección visual de las tarjetas
-                    $(".metodo-radio").prop("checked", false);
-                } 
+                     $("#formPago")[0].reset();
+                     $("#textoMonto").text("$0.00");
+                     $("#id_metodo").val("");
+                     // Deshabilitar y limpiar referencia
+                     $("#referencia").prop("disabled", true).attr("placeholder", "Selecciona un método primero").val("");
+                     $("#ayudaReferencia").text("Debes seleccionar una cuenta arriba para habilitar este campo.");
+                     // Quitar la selección visual de las tarjetas
+                     $(".metodo-radio").prop("checked", false);
+                }   
                 else if(lee.resultado == 'error'){
-                    mostrarMensaje(lee.mensaje);
+                    mostrarMensaje(lee.mensaje, "error");
                 }
             } catch(e){
-                mostrarMensaje("Error en servidor, intente de nuevo.");
+                mostrarMensaje("Error en servidor, intente de nuevo.", "error");
             }
         },
         error: function(request, status, err){
-            mostrarMensaje("ERROR: <br/>" + request + status + err);
+            mostrarMensaje("ERROR: <br/>" + request + status + err, "error");
         }
     });
-}
-
-function mostrarMensaje(mensaje){
-    $("#contenidoModal").html(mensaje);
-    $("#mostrarModal").modal("show");
-    setTimeout(function() { $("#mostrarModal").modal("hide"); }, 5000);
 }
 
 function validarkeypress(er,e){

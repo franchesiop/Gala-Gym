@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="icons/bootstrap-icons.css">
     <link rel="stylesheet" href="css/style.css">
     <link href="DataTables/datatables.min.css" rel="stylesheet">
+    <link rel="preload" as="image" href="img/imagengimnasio.webp">
     
     </head>
 <body> 
