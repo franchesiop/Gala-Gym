@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 18-11-2026 a las 13:04:41
+-- Tiempo de generación: 30-11-2026 a las 00:15:06
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -42,18 +42,6 @@ CREATE TABLE `cliente` (
   `fecha_ultimo_entrenamiento` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Volcado de datos para la tabla `cliente`
---
-
-INSERT INTO `cliente` (`id_cliente`, `cedula`, `nombre`, `apellido`, `telefono`, `correo`, `contrasena`, `id_membresia`, `estado`, `id_rol`, `racha_actual`, `fecha_ultimo_entrenamiento`) VALUES
-(38, '32600068', 'Jesus', 'Cordero', '04142345656', 'jesus@gmail.com', '$2y$10$EN66ZCZ4Asy.FPY6RfR5quf13yCWH2Plqq5LhIXJh2u81qwNn6NBS', 1, 0, 2, 0, '2026-11-11'),
-(39, '33560098', 'Luis', 'Alvarade', '04127389712', 'luisalvarad@gmail.com', '$2y$10$/GDmk7Pbg6fxkgmnfhtFoOEcKnuMwRjv24FOXhDiakQ6rzOpnRkCG', 1, 1, 2, 0, NULL),
-(40, '30088283', 'Jose j j j j j j j j j j j j', 'Escalona', '04120587814', 'joseaee@gmail.xom', '$2y$10$V.E15eU.Ksv3vAUAwX1c5.j5Cp0ooXGDf2BB7sHu/nVkgkmmbIgMC', 1, 0, 2, 0, NULL),
-(41, '23123213213', 'jdksjkdjksjklajda jdsjfdsl', 'klsamjkdjsla', '22132131231', 'q@gmail.com', '$2y$10$CWk9oKsqxUY93CRdncuf1ejNmlsTxQoH9Gic58zyF542/pN33uHb2', 3, 0, 2, 0, NULL),
-(42, '32600985', 'Nica', 'Nor', '041249387362', 'nicanor@gmail.com', '$2y$10$KySQsDi1AV4lab6p6vnOoOh9ZJa6xpdvfdw9Ptgw38LvrLdWwQjUi', 1, 1, 2, 2, '2026-11-13'),
-(44, '31560097', 'Abelardo', 'Delaspriella', '04129383749', 'jesusillo@gmail.com', '$2y$10$WLuivm2L2q2oQLBxBBsu6uNP.FncEJXIsELp7dRMI2sQaa09pZ4ua', 1, 1, 2, 0, NULL);
-
 -- --------------------------------------------------------
 
 --
@@ -67,18 +55,6 @@ CREATE TABLE `detalleRutina` (
   `series` int(11) NOT NULL,
   `repeticiones` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Volcado de datos para la tabla `detalleRutina`
---
-
-INSERT INTO `detalleRutina` (`id_detalle`, `id_rutina`, `id_ejercicio`, `series`, `repeticiones`) VALUES
-(19, 22, 6, 4, '12'),
-(20, 22, 3, 5, '34'),
-(21, 20, 1, 4, '10'),
-(22, 20, 6, 4, '12'),
-(23, 20, 1, 5, '5'),
-(24, 23, 1, 5, '12');
 
 -- --------------------------------------------------------
 
@@ -98,13 +74,36 @@ CREATE TABLE `ejercicio` (
 --
 
 INSERT INTO `ejercicio` (`id_ejercicio`, `nombre`, `imagen`, `descripcion`) VALUES
-(1, 'Press Banca', NULL, NULL),
-(2, 'Sentadilla', NULL, NULL),
-(3, 'Peso Muerto', NULL, NULL),
-(4, 'Dominadas', NULL, NULL),
-(5, 'Remo con barra', NULL, NULL),
-(6, 'Press Militar', NULL, ''),
-(21, 'Abdominales', NULL, '');
+(1, 'Press de Banca Plano con Barra', 'img/ejercicios/press_banca_plano.jpg', 'Ejercicio compuesto principal para fuerza e hipertrofia del pectoral mayor'),
+(2, 'Press Inclinado con Mancuernas', 'img/ejercicios/press_inclinado_mancuernas.jpg', 'Trabajo enfocado en la porcion superior del pectoral con mayor recorrido'),
+(3, 'Aperturas con Mancuernas', 'img/ejercicios/aperturas_mancuernas.jpg', 'Aislamiento y estiramiento profundo para las fibras del pectoral'),
+(4, 'Cruce de Poleas', 'img/ejercicios/cruce_poleas.jpg', 'Contraccion constante en polea alta para definir la parte interna e inferior del pecho'),
+(5, 'Fondos en Paralelas', 'img/ejercicios/fondos_paralelas.jpg', 'Empuje con peso corporal inclinando el torso hacia adelante para pectoral y triceps'),
+(6, 'Dominadas', 'img/ejercicios/dominadas.jpg', 'Traccion vertical con peso corporal para amplitud de dorsal ancho'),
+(7, 'Jalon al Pecho en Polea', 'img/ejercicios/jalon_pecho.jpg', 'Desarrollo de dorsal ancho y espalda alta con agarre amplio'),
+(8, 'Remo con Barra', 'img/ejercicios/remo_barra.jpg', 'Ejercicio basico de traccion horizontal para densidad y grosor de espalda'),
+(9, 'Remo Sentado en Polea Baja', 'img/ejercicios/remo_polea_baja.jpg', 'Traccion controlada enfocada en espalda media, romboides y dorsales'),
+(10, 'Remo Unilateral con Mancuerna', 'img/ejercicios/remo_unilateral_mancuerna.jpg', 'Trabajo individual de cada dorsal apoyado sobre banco plano'),
+(11, 'Press Militar con Barra', 'img/ejercicios/press_militar_barra.jpg', 'Empuje vertical de pie para desarrollo general de hombros y deltoides anterior'),
+(12, 'Press de Hombros con Mancuernas', 'img/ejercicios/press_hombros_mancuernas.jpg', 'Empuje vertical sentado con trayectoria natural para deltoides'),
+(13, 'Elevaciones Laterales con Mancuernas', 'img/ejercicios/elevaciones_laterales.jpg', 'Aislamiento principal para la cabeza lateral del deltoides'),
+(14, 'Elevaciones Frontales con Mancuernas', 'img/ejercicios/elevaciones_frontales.jpg', 'Flexion de hombro enfocada en la porcion anterior del deltoides'),
+(15, 'Pajaros con Mancuernas', 'img/ejercicios/pajaros_mancuernas.jpg', 'Aislamiento con torso inclinado para deltoides posterior y espalda alta'),
+(16, 'Curl de Biceps con Barra', 'img/ejercicios/curl_biceps_barra.jpg', 'Ejercicio clasico de flexion de codo para masa en el biceps braquial'),
+(17, 'Curl Alterno con Mancuernas', 'img/ejercicios/curl_alterno_mancuernas.jpg', 'Flexion unilateral con supinacion controlada de muneca'),
+(18, 'Curl Martillo con Mancuernas', 'img/ejercicios/curl_martillo.jpg', 'Agarre neutro enfocado en el braquial anterior y antebrazo'),
+(19, 'Extension de Triceps en Polea con Cuerda', 'img/ejercicios/extension_triceps_cuerda.jpg', 'Aislamiento de triceps abriendo la cuerda al final del recorrido'),
+(20, 'Press Frances con Barra Z', 'img/ejercicios/press_frances_barra_z.jpg', 'Extension de codos acostado enfocada en la cabeza larga del triceps'),
+(21, 'Copa de Triceps con Mancuerna', 'img/ejercicios/copa_triceps_mancuerna.jpg', 'Extension vertical tras nuca para estiramiento completo del triceps'),
+(22, 'Sentadilla Libre con Barra', 'img/ejercicios/sentadilla_barra.jpg', 'Ejercicio fundamental de tren inferior para cuadriceps, gluteos y core'),
+(23, 'Prensa de Piernas', 'img/ejercicios/prensa_piernas.jpg', 'Empuje guiado de piernas con soporte lumbar para alta carga'),
+(24, 'Extension de Cuadriceps', 'img/ejercicios/extension_cuadriceps.jpg', 'Aislamiento directo en maquina para los cuatro vastos del cuadriceps'),
+(25, 'Peso Muerto Rumano', 'img/ejercicios/peso_muerto_rumano.jpg', 'Bisagra de cadera enfocada en isquiotibiales y gluteos'),
+(26, 'Curl Femoral Acostado', 'img/ejercicios/curl_femoral_acostado.jpg', 'Flexion de rodilla en maquina para aislamiento de isquiotibiales'),
+(27, 'Elevacion de Talones de Pie', 'img/ejercicios/elevacion_talones_pie.jpg', 'Flexion plantar con rodilla extendida para desarrollo de pantorrillas'),
+(28, 'Crunch Abdominal', 'img/ejercicios/crunch_abdominal.jpg', 'Flexion basica de tronco enfocada en el recto abdominal'),
+(29, 'Elevacion de Piernas Colgado', 'img/ejercicios/elevacion_piernas_colgado.jpg', 'Trabajo intenso de abdomen inferior y flexores de cadera en barra'),
+(30, 'Plancha Abdominal', 'img/ejercicios/plancha_abdominal.jpg', 'Ejercicio isometrico de estabilizacion profunda para todo el core');
 
 -- --------------------------------------------------------
 
@@ -129,15 +128,7 @@ CREATE TABLE `empleado` (
 --
 
 INSERT INTO `empleado` (`id_empleado`, `cedula`, `nombre`, `apellido`, `telefono`, `correo`, `contrasena`, `estado`, `id_rol`) VALUES
-(4, '99999999', 'Iron', 'Man', '04128574648', 'sisisi@gmail.com', '$2y$10$RNF39NXbKCJ9qbX0tkWLBeLvTis7DviXNWDG//GCxKKhB/hlGW2Di', 0, 2),
-(5, '31560098', 'luisillo', 'elpillo', '04128675678', 'luiselpillo@gmail.com', '$2y$10$EffFLHZGF4V/.MpKOx.qdul7PaS/4uGCxDCNnTEBnAbMoF0yOTthS', 0, 2),
-(6, '32046165', 'jose', 'uribe', '04245783165', 'joseuribe@gmail.com', '$2y$10$s5FhnVqyxKvKckeRlU2EOOHebbyF9SdMEZIYFQdyRCVGSzOfeU3vm', 0, 2),
-(7, '31560043', 'cristianito', 'ronaldinhjo', '01287873377', 'sisasisas@gmail.com', '$2y$10$qFo1W1k30Pkke.WncgPBhe7GnJcZD4Pp.BCw5F4V/0N/szI..0qQe', 0, 2),
-(8, '31560041', 'Franchesco', 'Ereu', '04128574348', 'ereublade@gmail.com', '$2y$10$gNraKz4t1/YJSEP0iZLkt.aWYmV3jXxLFoH6bhTAIedgOG5ZgQmH2', 1, 1),
-(9, '31560008', 'administrador', 'admin', '04128675940', 'correo@gmail.com', '$2y$10$L7a1AbBqtyYmdu/A8W.42.R4XO6eRln9eIVZOzzfP..LLSkxOodo2', 0, 1),
-(10, '11254789', 'maria', 'perez', '04128574563', 'maria2026@gmail.com', '$2y$10$VvrKIVw98zz6W5QC/q0WvOua7vUKtsIA66/Y09S976VRzvgaZLwVq', 0, 1),
-(11, '31560042', 'Bruce', 'Wayne', '04129573523', 'batman@gmail.com', '$2y$10$LhQfETPnEpew2tkCV50YpeF8P6mvQ0/Pn0FtoH14lnp6YmNhGtePK', 1, 5),
-(12, '32560987', 'Jolina', 'Kujo', '04248573526', 'jolyne@gmail.com', '$2y$10$HFTk1Lp4G/RgkZhPI46kwOrew7lRbm.Hbu0dC9mBLrqYSgvbZMOCG', 1, 4);
+(1, '31560041', 'Franchesco', 'Ereu', '04128574348', 'ereublade@gmail.com', '$2y$10$gNraKz4t1/YJSEP0iZLkt.aWYmV3jXxLFoH6bhTAIedgOG5ZgQmH2', 1, 1);
 
 -- --------------------------------------------------------
 
@@ -156,7 +147,7 @@ CREATE TABLE `membresia` (
 --
 
 INSERT INTO `membresia` (`id_membresia`, `tipo`, `monto`) VALUES
-(1, 'Mensualidad Estándarr', 30.00),
+(1, 'Mensualidad Estándar', 30.00),
 (2, 'Semanal Estándar', 10.00),
 (3, 'Diario Estándar', 3.00);
 
@@ -173,16 +164,6 @@ CREATE TABLE `metodos_pago` (
   `telefono` varchar(20) NOT NULL,
   `status` int(11) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `metodos_pago`
---
-
-INSERT INTO `metodos_pago` (`id_metodo`, `banco`, `cedula`, `telefono`, `status`) VALUES
-(2, 'Venezuela', '31560041', '04128574343', 1),
-(3, 'Venezuela', '32600068', '04245174317', 0),
-(9, 'Zelle', 'galagyym@gmail.com', 'Gala Gym', 1),
-(10, 'mercantil', '3260068', '04127865345', 1);
 
 -- --------------------------------------------------------
 
@@ -201,19 +182,6 @@ CREATE TABLE `pago` (
   `cantidad_periodos` int(11) NOT NULL DEFAULT 1,
   `estado_pago` tinyint(1) NOT NULL DEFAULT 0 COMMENT '0: pendiente, 1: aprobado, 2: rechazado'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `pago`
---
-
-INSERT INTO `pago` (`id_pago`, `fecha`, `monto`, `id_cliente`, `id_membresia`, `referencia`, `id_metodo`, `cantidad_periodos`, `estado_pago`) VALUES
-(12, '2026-10-28', 90.00, 38, 1, '123456789111', 2, 3, 1),
-(13, '2026-10-28', 6.00, 38, 3, '123123123123', 2, 2, 1),
-(14, '2026-11-07', 50.00, 38, 1, '12345', 9, 1, 1),
-(15, '2026-11-07', 360.00, 38, 1, '3737373337', 2, 12, 2),
-(16, '2026-11-08', 222222.00, 38, 1, '122222', 2, 1, 1),
-(17, '2026-11-11', 30.00, 38, 1, '123456', 10, 1, 0),
-(18, '2026-11-11', 6.00, 38, 3, '1234567f', 9, 2, 0);
 
 -- --------------------------------------------------------
 
@@ -249,15 +217,6 @@ CREATE TABLE `rutina` (
   `id_empleado` int(11) DEFAULT NULL,
   `id_cliente` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Volcado de datos para la tabla `rutina`
---
-
-INSERT INTO `rutina` (`id_rutina`, `nombre`, `id_empleado`, `id_cliente`) VALUES
-(20, 'Pecho', 8, 38),
-(22, 'Hombro', 8, 42),
-(23, 'Pecho', NULL, 42);
 
 --
 -- Índices para tablas volcadas
@@ -339,43 +298,43 @@ ALTER TABLE `rutina`
 -- AUTO_INCREMENT de la tabla `cliente`
 --
 ALTER TABLE `cliente`
-  MODIFY `id_cliente` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+  MODIFY `id_cliente` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `detalleRutina`
 --
 ALTER TABLE `detalleRutina`
-  MODIFY `id_detalle` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id_detalle` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `ejercicio`
 --
 ALTER TABLE `ejercicio`
-  MODIFY `id_ejercicio` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id_ejercicio` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT de la tabla `empleado`
 --
 ALTER TABLE `empleado`
-  MODIFY `id_empleado` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id_empleado` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `membresia`
 --
 ALTER TABLE `membresia`
-  MODIFY `id_membresia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `id_membresia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `metodos_pago`
 --
 ALTER TABLE `metodos_pago`
-  MODIFY `id_metodo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id_metodo` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `pago`
 --
 ALTER TABLE `pago`
-  MODIFY `id_pago` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `id_pago` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `rol`
@@ -387,7 +346,7 @@ ALTER TABLE `rol`
 -- AUTO_INCREMENT de la tabla `rutina`
 --
 ALTER TABLE `rutina`
-  MODIFY `id_rutina` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `id_rutina` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Restricciones para tablas volcadas
