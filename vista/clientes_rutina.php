@@ -17,6 +17,11 @@
                     <i class="bi bi-credit-card me-1"></i>Pagos
                 </a>
             </li>
+            <li class="nav-item">
+                <a href="?pagina=manual" target="_blank" class="nav-link text-secondary text-uppercase small fw-bold px-1 px-sm-3" title="Manual de usuario">
+                    <i class="bi bi-book me-sm-1"></i><span class="d-none d-sm-inline">Manual</span>
+                </a>
+            </li>
             <li class="nav-item border-start ms-1 ps-1 ms-sm-2 ps-sm-2">
                 <a href="?pagina=logout" class="nav-link text-danger text-uppercase small fw-bold px-1 px-sm-3">
                     <i class="bi bi-box-arrow-right me-1"></i>Salir
